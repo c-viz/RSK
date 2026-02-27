@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<style>
+
+body {
+  font-family: Helvetica, Arial, Geneva, sans-serif;
+  font-size: 1.8em;
+  margin-left: 100px;
+  margin-right: 100px;
+}
+
+.piles{
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding:10px;
+  margin-bottom: 50px;
+  display: flex;
+  min-height: 130px;
+  border: 1px dashed #aaaaaa;
+  border-radius: 8px;
+}
+
+.card-pile{
+  margin-left: 10px;
+  justify-content: center;
+  align-content: end;
+  align-items: end;
+  width: 85px;
+  display: grid;
+  grid-template-rows: repeat(auto-fit,  23px);
+  min-height: 130px;
+}
+.card{
+  width: 75px;
+  height: 120px;
+  padding: 3px;
+  margin: 2px;
+  background-color: white;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  cursor:grab;
+}
+
+.field {
+  min-height: 200px;
+}
+
+.d_a {background-image: url("./cards/diamonds_A.svg");}
+.d_2 {background-image: url("./cards/diamonds_2.svg");}
+.d_3 {background-image: url("./cards/diamonds_3.svg");}
+.d_4 {background-image: url("./cards/diamonds_4.svg");}
+.d_5 {background-image: url("./cards/diamonds_5.svg");}
+.d_6 {background-image: url("./cards/diamonds_6.svg");}
+.d_7 {background-image: url("./cards/diamonds_7.svg");}
+.d_8 {background-image: url("./cards/diamonds_8.svg");}
+.d_9 {background-image: url("./cards/diamonds_9.svg");}
+.d_10 {background-image: url("./cards/diamonds_10.svg");}
+</style>
+
+</head>
+<body>
+  <h1>Let's play</h1>
+  Rules:
+  <ul>
+    <li>Always take the first card</li>
+    <li><em style="color:#d90000;">A &lt; 2 &lt; 3 &lt; 4 &lt; 5 &lt; 6 &lt; 7 &lt; 8 &lt; 9 &lt; 10</em></li>
+    <li>On each pile the order must be decreasing</li>
+    <li>The values of the smallest card on each pile, must increase from left to right. </li>
+    <li>Leave no empty spaces, when creating a new pile, and move each card only once.</li>
+  </ul>
+  <div class="piles" style="margin-bottom:60px;">
+    <div class="card-pile"><div card_value="3" class="card d_3" id="card0" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="1" class="card d_a" id="card1" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="6" class="card d_6" id="card2" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="10" class="card d_10" id="card3" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="2" class="card d_2" id="card4" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="5" class="card d_5" id="card5" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="8" class="card d_8" id="card6" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="4" class="card d_4" id="card7" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="9" class="card d_9" id="card8" draggable="true"></div></div>
+    <div class="card-pile"><div card_value="7" class="card d_7" id="card9" draggable="true"></div></div>
+  </div>
+  Place your cards here:
+  <div class="piles field">
+  </div>
+
+
+
+
+<script>
+
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+var arraysMatch = function (arr1, arr2) {
+
+	// Check if the arrays are the same length
+	if (arr1.length !== arr2.length) return false;
+
+	// Check if all items exist and are in the same order
+	for (var i = 0; i < arr1.length; i++) {
+    if(Array.isArray(arr1[i])) {
+      if(!arraysMatch(arr1[i],arr2[i])) return false;
+    } else if (arr1[i] !== arr2[i]) return false;
+	}
+
+	// Otherwise, return true
+	return true;
+};
+
+
+function is_solution() {
+  var solution = [["3","1"],["6","2"],["10","5","4"],["8","7"],["9"]];
+  var cards_per_pile = []
+  var elms = document.querySelectorAll(".field > .card-pile");
+  for(var i=0;i<elms.length;i++) {
+
+    var pile = elms[i];
+    var children = pile.childNodes;
+    var cards = [];
+    for(j=0; j<children.length; j++) {
+      var card = children[j];
+      cards.push(card.getAttribute("card_value"));
+    }
+    if(cards.length > 0) {
+      cards_per_pile.push(cards);
+    }
+  }
+  if(arraysMatch(cards_per_pile,solution)) {
+    alert("Congratulations!");
+  }
+  return cards_per_pile;
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  var data = ev.dataTransfer.getData("text");
+  var target = ev.target;
+  while (true) {
+    if (target.classList.contains("card-pile")) {
+      target.appendChild(document.getElementById(data));
+      is_solution();
+      return;
+    }
+    if (target.classList.contains("piles")) {
+      var newpile = document.createElement('div');
+      newpile.classList.add("card-pile");
+      newpile.appendChild(document.getElementById(data));
+      target.appendChild(newpile);
+      is_solution();
+      return;
+    }
+    target = target.parentNode;
+  }
+}
+
+window.addEventListener("load", function () {
+  var elms = document.querySelectorAll(".piles");
+  for (var i = 0; i < elms.length; i++) {
+    var zielzone = elms[i];
+    zielzone.addEventListener("drop", drop);
+    zielzone.addEventListener("dragover", allowDrop);
+  };
+  //elms = document.querySelectorAll("[draggable=true]")
+  var elms = document.querySelectorAll(".card");
+  for (var i = 0; i < elms.length; i++) {
+    var card = elms[i];
+    card.id = "card"+i;
+    card.setAttribute('draggable', true);
+    card.addEventListener("dragstart", drag);
+  };
+});
+
+</script>
+
+
+</body></html>

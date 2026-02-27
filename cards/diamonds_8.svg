@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225.0 345.0" width="225.0" height="345.0">
+<defs>
+<path id="suit" d="M 0 -18 L 13 0 L 0 18 L -13 0 Z" fill="#D40000" />
+</defs>
+<text x="35" y="45" font-family="Arial, sans-serif" font-weight="bold" font-size="50" fill="#D40000" text-anchor="middle">8</text>
+<use href="#suit" x="35" y="90" transform="scale(0.8) translate(5, 5)" />
+<g transform="rotate(180, 112.5, 172.5)">
+<text x="35" y="45" font-family="Arial, sans-serif" font-weight="bold" font-size="50" fill="#D40000" text-anchor="middle">8</text>
+<use href="#suit" x="35" y="90" transform="scale(0.8) translate(5, 5)" />
+</g>
+<g transform="translate(63.75, 78.0) rotate(0) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(161.25, 78.0) rotate(0) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(63.75, 172.5) rotate(0) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(161.25, 172.5) rotate(0) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(63.75, 267.0) rotate(180) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(161.25, 267.0) rotate(180) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(112.5, 125.25) rotate(0) scale(1.0)">
+<use href="#suit" />
+</g>
+<g transform="translate(112.5, 219.75) rotate(180) scale(1.0)">
+<use href="#suit" />
+</g>
+</svg>

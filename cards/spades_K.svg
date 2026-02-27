@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225.0 345.0" width="225.0" height="345.0">
+<defs>
+<g id="suit" fill="#000000"><path d="M 0 15 C -15 30 -30 15 -15 0 L 0 -15 L 15 0 C 30 15 15 30 0 15 Z" /><path d="M 0 10 L -8 22 L 8 22 Z" /></g>
+</defs>
+<text x="35" y="45" font-family="Arial, sans-serif" font-weight="bold" font-size="50" fill="#000000" text-anchor="middle">K</text>
+<use href="#suit" x="35" y="90" transform="scale(0.8) translate(5, 5)" />
+<g transform="rotate(180, 112.5, 172.5)">
+<text x="35" y="45" font-family="Arial, sans-serif" font-weight="bold" font-size="50" fill="#000000" text-anchor="middle">K</text>
+<use href="#suit" x="35" y="90" transform="scale(0.8) translate(5, 5)" />
+</g>
+<text x="112.5" y="192.5" font-family="Times New Roman, serif" font-weight="bold" font-size="120" fill="#000000" text-anchor="middle">K</text>
+<rect x="54.0" y="78.0" width="117.0" height="189.0" fill="none" stroke="#000000" stroke-width="2" />
+</svg>

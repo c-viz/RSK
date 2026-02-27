@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<style>
+
+body {
+  font-family: Helvetica, Arial, Geneva, sans-serif;
+  font-size: 1.8em;
+  margin-left: 100px;
+  margin-right: 100px;
+}
+
+.table{
+  border-collapse:separate;
+  border-spacing:5px;
+}
+
+.row {
+display: table-row;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  padding: 10px;
+  border: 1px solid #aaaaaa;
+  display: table-cell;
+}
+
+.cellspace {
+  width: 20px;
+  height: 80px;
+  padding: 10px;
+  border: none;
+  display: table-cell;
+}
+
+.tempcell {
+  border: 1px dashed #aaaaaa;
+}
+
+.dragbox {
+  width: 70px;
+  height: 70px;
+  border: 5px solid #aaaaaa;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 70px;
+  user-select: none;
+  font-size: 50px;
+  cursor:grab;
+}
+
+
+.tableau {
+float:left;
+margin-right:100px;
+border: 1px dotted;
+}
+
+.recording {
+  border-color: blue;
+  border-radius: 8px;
+}
+
+.insertion {
+  border-color: red;
+  border-radius: 8px;
+}
+
+.highlight {
+  background-color: yellow;
+}
+
+</style>
+<script>
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  var data = ev.dataTransfer.getData("text");
+  var target = ev.target;
+  while (true) {
+    if (target.classList.contains("cell")) {
+      target.appendChild(document.getElementById(data));
+      return;
+    }
+    if (target.classList.contains("table")) {
+      return;
+    }
+    target = target.parentNode;
+  }
+}
+</script>
+</head>
+<body>
+<h1> Robinson-Schensted Insertion </h1>
+
+<div class="table" ondrop="drop(event)" ondragover="allowDrop(event)" style="margin-bottom:100px">
+
+<div class="row">
+
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"><div id="rec3" class="dragbox recording" draggable="true" ondragstart="drag(event)">3</div></div>
+<div class="cell"><div id="rec4" class="dragbox recording" draggable="true" ondragstart="drag(event)">4</div></div>
+<div class="cell"><div id="rec5" class="dragbox recording" draggable="true" ondragstart="drag(event)">5</div></div>
+<div class="cell"><div id="rec6" class="dragbox recording" draggable="true" ondragstart="drag(event)">6</div></div>
+<div class="cell"><div id="rec7" class="dragbox recording" draggable="true" ondragstart="drag(event)">7</div></div>
+<div class="cell"><div id="rec8" class="dragbox recording" draggable="true" ondragstart="drag(event)">8</div></div>
+<div class="cell"><div id="rec9" class="dragbox recording" draggable="true" ondragstart="drag(event)">9</div></div>
+<div class="cell"><div id="rec10" class="dragbox recording" draggable="true" ondragstart="drag(event)">10</div></div>
+</div>
+
+<div class="row">
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"><div id="insertion3" class="dragbox insertion" draggable="true" ondragstart="drag(event)">6</div></div>
+<div class="cell"><div id="insertion4" class="dragbox insertion" draggable="true" ondragstart="drag(event)">10</div></div>
+<div class="cell"><div id="insertion5" class="dragbox insertion" draggable="true" ondragstart="drag(event)">2</div></div>
+<div class="cell"><div id="insertion6" class="dragbox insertion" draggable="true" ondragstart="drag(event)">5</div></div>
+<div class="cell"><div id="insertion7" class="dragbox insertion" draggable="true" ondragstart="drag(event)">8</div></div>
+<div class="cell"><div id="insertion8" class="dragbox insertion" draggable="true" ondragstart="drag(event)">4</div></div>
+<div class="cell"><div id="insertion9" class="dragbox insertion" draggable="true" ondragstart="drag(event)">9</div></div>
+<div class="cell"><div id="insertion10" class="dragbox insertion" draggable="true" ondragstart="drag(event)">7</div></div>
+</div>
+Permutation
+</div>
+
+
+
+<div class="table tableau insertion" ondrop="drop(event)" ondragover="allowDrop(event)">
+
+<div class="row">
+<div class="cell"><div id="insertion2" class="dragbox insertion" draggable="true" ondragstart="drag(event)">1</div></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cellspace"></div>
+<div class="cell tempcell"></div>
+</div>
+
+<div class="row">
+<div class="cell"><div id="insertion1" class="dragbox insertion" draggable="true" ondragstart="drag(event)">3</div></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cellspace"></div>
+<div class="cell tempcell"></div>
+</div>
+
+<div class="row">
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cellspace"></div>
+<div class="cell tempcell"></div>
+</div>
+Insertion tableau
+</div>
+
+
+
+<div class="table tableau recording" ondrop="drop(event)" ondragover="allowDrop(event)" style="float:left">
+
+<div class="row">
+<div class="cell"><div id="rec1" class="dragbox recording" draggable="true" ondragstart="drag(event)">1</div></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+</div>
+
+<div class="row">
+<div class="cell"><div id="rec2" class="dragbox recording" draggable="true" ondragstart="drag(event)">2</div></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+</div>
+
+<div class="row">
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+</div>
+Recording tableau
+</div>
+
+<script>
+
+
+window.addEventListener('click', function(e) {
+if (e.target.classList.contains("cell")) {
+e.target.classList.toggle("highlight");
+}
+});
+
+</script>
+
+
+
+
+
+</body></html>
